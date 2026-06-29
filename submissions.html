@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submissions - Maincrafts Technology</title>
+  <meta name="description" content="View the saved contact form submissions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrapper">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">Maincrafts Technology</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" id="navHome">Home</a></li>
+          <li><a href="contact.html" id="navContact">Contact Form</a></li>
+          <li><a href="submissions.html" class="active" id="navSubmissions">Submissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card-container" style="max-width: 650px; width: 100%;">
+      <h2 class="card-title">All Submissions</h2>
+      <p class="card-description" id="submissionsSub">Stored messages from contact form submissions.</p>
+      
+      <ul id="list" class="submissions-list"></ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="http://www.maincrafts.com" target="_blank" rel="noopener">Maincrafts Technology</a>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let submissions = JSON.parse(localStorage.getItem("contacts")) || [];
+      let list = document.getElementById("list");
+      
+      if (submissions.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <p>No submissions found yet.</p>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">Go to the Contact Form page to submit a new message.</p>
+          </div>
+        `;
+      } else {
+        submissions.forEach(s => {
+          // Prevent XSS security issues by escaping user input
+          let nameEscaped = s.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          let emailEscaped = s.email.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          let messageEscaped = s.message.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+          
+          list.innerHTML += `
+            <li class="submission-item">
+              <div class="submission-header">
+                <span class="submission-name">${nameEscaped}</span>
+                <span class="submission-email">${emailEscaped}</span>
+              </div>
+              <div class="submission-message">${messageEscaped}</div>
+            </li>
+          `;
+        });
+      }
+    });
+  </script>
+</body>
+</html>

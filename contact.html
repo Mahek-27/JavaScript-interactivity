@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Maincrafts Technology</title>
+  <meta name="description" content="Get in touch with Maincrafts Technology. Submit the contact form with your name, email, and message.">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="logo-wrapper">
+        <div class="logo-icon">M</div>
+        <div class="logo-text">Maincrafts Technology</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html" id="navHome">Home</a></li>
+          <li><a href="contact.html" class="active" id="navContact">Contact Form</a></li>
+          <li><a href="submissions.html" id="navSubmissions">Submissions</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="card-container">
+      <h2 class="card-title">Send a Message</h2>
+      <p class="card-description">Please fill out the form below. All fields are required.</p>
+      
+      <form id="contactForm" novalidate>
+        <div class="form-group" id="groupName">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Enter Name">
+          <div class="error-msg" id="errorName">Please enter your name.</div>
+        </div>
+
+        <div class="form-group" id="groupEmail">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter Email">
+          <div class="error-msg" id="errorEmail">Please enter your email.</div>
+        </div>
+
+        <div class="form-group" id="groupMessage">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Enter Message"></textarea>
+          <div class="error-msg" id="errorMessage">Please enter your message.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btnSubmit" style="width: 100%;">Submit Message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <a href="http://www.maincrafts.com" target="_blank" rel="noopener">Maincrafts Technology</a>. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
